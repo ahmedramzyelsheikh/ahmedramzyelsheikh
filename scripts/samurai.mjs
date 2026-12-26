@@ -1,16 +1,12 @@
 // Paints the profile picture: an ink samurai above a year of GitHub activity.
 // Usage: GITHUB_TOKEN=... node scripts/samurai.mjs <login>
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { INK, MUTED, PAPER, RED, SUN, n, random, text, textWidth } from './ink.mjs';
 
 const login = process.argv[2];
 const token = process.env.GITHUB_TOKEN;
 if (!login || !token) throw new Error('Usage: GITHUB_TOKEN=... node scripts/samurai.mjs <login>');
 
-const PAPER = '#f4ecdc';
-const INK = '#111';
-const RED = '#c8102e';
-const SUN = '#d7192f';
-const MUTED = '#a89f91';
 const CELLS = ['#2a2624', '#5e1a22', '#9a1f2e', '#d3213a', '#ff5a64'];
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 const WIDTH = 900;
@@ -50,32 +46,6 @@ function summarize(days) {
 }
 
 // ---------------------------------------------------------------- drawing helpers
-
-// A fixed seed keeps the painting identical from one day to the next.
-let seed = 7;
-const random = (min, max) => {
-  seed = (seed * 16807) % 2147483647;
-  return min + ((max - min) * seed) / 2147483647;
-};
-const n = (value) => +value.toFixed(1);
-
-// Text is drawn as shapes, so it looks the same on every device.
-const glyphs = JSON.parse(readFileSync(new URL('./glyphs.json', import.meta.url), 'utf8'));
-const textWidth = (font, size, value) =>
-  [...value].reduce((sum, char) => sum + glyphs[font][char][0], 0) * (size / 100);
-
-function text(font, size, x, y, value, fill, anchor = 'start') {
-  const shift = { start: 0, middle: 0.5, end: 1 }[anchor];
-  let pen = 0;
-  const shapes = [...value].map((char) => {
-    const [advance, path] = glyphs[font][char];
-    const shape = path ? `<path transform="translate(${n(pen)})" d="${path}"/>` : '';
-    pen += advance;
-    return shape;
-  });
-  const left = x - textWidth(font, size, value) * shift;
-  return `<g fill="${fill}" transform="translate(${n(left)} ${y}) scale(${size / 100})">${shapes.join('')}</g>`;
-}
 
 const monthDay = (date) =>
   new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -194,7 +164,7 @@ const summary = summarize(weeks.flatMap((week) => week.contributionDays));
 const total = totalContributions.toLocaleString('en-US');
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img">
-<title>Ahmed Ramzy, backend engineer and ECPC finalist. ${total} contributions in the last year.</title>
+<title>Ahmed Ramzy, backend engineer with .NET and Java, ECPC finalist. ${total} contributions in the last year.</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
   .wipe { animation: wipe .9s cubic-bezier(.7,0,.2,1) .3s backwards }
@@ -224,7 +194,7 @@ ${mountains(330, 0.4, 'url(#wash)', 0.35)}${mountains(372, 2.1, 'url(#wash)', 0.
 ${birds()}${torii}${slash()}${samurai}${petals()}${seal()}
 </g>
 ${text('display', 74, 36, 106, 'AHMED RAMZY', INK)}
-${text('regular', 24, 41, 142, 'Backend engineer, ECPC finalist', INK)}
+${text('regular', 24, 41, 142, 'Backend engineer, .NET and Java. ECPC finalist.', INK)}
 ${text('display', 40, 32, 518, total, PAPER)}
 ${text('bold', 25, 32 + textWidth('display', 40, total) + 12, 517, 'contributions in the last year', PAPER)}
 ${calendar(weeks)}
