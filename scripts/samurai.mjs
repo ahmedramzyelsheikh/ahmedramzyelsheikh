@@ -218,7 +218,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEI
 <g clip-path="url(#page)">
 <rect width="${WIDTH}" height="${HEIGHT}" fill="${INK}"/>
 <g clip-path="url(#scene)">
-<rect width="${WIDTH}" height="470" fill="${PAPER}"/>
+<rect width="${WIDTH}" height="440" fill="${PAPER}"/>
 <circle cx="640" cy="196" r="152" fill="${SUN}"/>
 ${mountains(330, 0.4, 'url(#wash)', 0.35)}${mountains(372, 2.1, 'url(#wash)', 0.6)}${mountains(425, 3.7, INK, 1)}
 ${birds()}${torii}${slash()}${samurai}${petals()}${seal()}
