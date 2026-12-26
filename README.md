@@ -1,11 +1,6 @@
-# Hi, I'm Ahmed
+<img src="images/samurai.svg" width="100%" alt="Ahmed Ramzy, backend engineer and ECPC finalist: an ink painting of a samurai under a red sun, above a calendar of my GitHub contributions in the last year">
 
-Backend engineer working with ASP.NET Core and Java. ECPC finalist.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/city-dark.svg">
-  <img src="images/city-light.svg" width="100%" alt="My GitHub contributions in the last year, drawn as a 3D city with one block per day">
-</picture>
+I build backend systems with ASP.NET Core and Java.
 
 ### Projects
 
